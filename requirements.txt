@@ -1,0 +1,46 @@
+# requirements.txt
+# Python dependencies for the Media-to-Markdown Ingestion Pipeline
+#
+# Install all dependencies with:
+#   pip install -r requirements.txt
+
+# ── Phase 1: PDF ────────────────────────────────────────────────────────────
+
+# PDF text extraction library
+pdfplumber
+
+# Loads environment variables from a .env file into os.environ
+python-dotenv
+
+# ── Phase 2: Audio ──────────────────────────────────────────────────────────
+
+# Local speech-to-text transcription (no API key required)
+# Runs Whisper models on-device; downloads model weights on first use
+openai-whisper
+
+# ── Phase 3: Video ──────────────────────────────────────────────────────────
+
+# Video processing — extracts audio tracks from video files
+moviepy
+
+# FFmpeg Python bindings (used internally by moviepy for codec support)
+ffmpeg-python
+
+# ── Phase 4: Image ──────────────────────────────────────────────────────────
+
+# Deep-learning OCR engine — reads text from images locally (no API key)
+# Supports 80+ languages; downloads language models on first use (~100 MB)
+easyocr
+
+# ── Phase 5: Web ────────────────────────────────────────────────────────────
+
+# HTTP client for fetching web pages
+requests
+
+# HTML parser for extracting readable text from web pages
+beautifulsoup4
+
+# ── Phase 6: PowerPoint ──────────────────────────────────────────────────────
+
+# PowerPoint file reader — extracts text from .ppt and .pptx files
+python-pptx
