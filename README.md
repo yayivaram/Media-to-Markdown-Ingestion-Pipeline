@@ -15,6 +15,7 @@ All processing runs entirely on your machine. No cloud services, no API keys, no
 | **Phase 3** | Video File | `.mp4` `.mov` `.avi` `.mkv` | moviepy + Whisper |
 | **Phase 4** | Image / Screenshot | `.png` `.jpg` `.jpeg` `.tiff` `.bmp` | EasyOCR (local) |
 | **Phase 5** | Web Page | `https://...` any URL | requests + BeautifulSoup |
+| **Phase 6** | PowerPoint | `.ppt` `.pptx` | python-pptx |
 
 ---
 
@@ -34,7 +35,8 @@ project/
 │   ├── audio_extractor.py         ← Phase 2: Audio → text (Whisper)
 │   ├── video_extractor.py         ← Phase 3: Video → audio → text
 │   ├── image_extractor.py         ← Phase 4: Image → text (EasyOCR)
-│   └── web_extractor.py           ← Phase 5: URL → text (BeautifulSoup)
+│   ├── web_extractor.py           ← Phase 5: URL → text (BeautifulSoup)
+│   └── pptx_extractor.py          ← Phase 6: PowerPoint → text
 │
 ├── transform/
 │   ├── __init__.py
@@ -85,10 +87,17 @@ pip install -r requirements.txt
 
 ```bash
 cp .env.example .env
-# Edit .env if needed — no keys are required for Phase 1–5
+# Edit .env if needed — no keys are required for Phase 1–6
 ```
 
-### 5. Install FFmpeg (required for audio/video phases)
+### 5. Install Phase 6 dependency (PowerPoint)
+
+```bash
+# Phase 6: PowerPoint
+pip install python-pptx
+```
+
+### 6. Install FFmpeg (required for audio/video phases)
 
 FFmpeg must be installed separately as a system binary:
 
@@ -225,6 +234,30 @@ No file needed — just pass the full URL directly.
 🎉 Done! Markdown file saved at: output/openai.md
 ```
 
+### Phase 6 — PowerPoint
+
+```bash
+# PowerPoint
+python main.py presentation.pptx
+```
+
+Place `presentation.pptx` inside the `data/` folder first.
+
+**Expected output:**
+```
+🚀 Starting Media-to-Markdown Ingestion Pipeline...
+
+📂 Input detected: presentation.pptx (type: file)
+📊 Extracting text from PowerPoint...
+   ✅ Slide 1 extracted: Introduction
+   ✅ Slide 2 extracted: Brand Colors
+   ✅ Total 2 slides processed
+🧹 Cleaning text...
+✍️  Converting to Markdown...
+💾 Saving output to: output/presentation.md
+🎉 Done! Markdown file saved at: output/presentation.md
+```
+
 ---
 
 ## 📋 Logs
@@ -274,6 +307,31 @@ That's it — no other files need to change.
 
 ---
 
+### Phase 6: PowerPoint (.ppt / .pptx)
+
+Extracts text from PowerPoint files slide by slide using python-pptx library.
+
+**How it works:**
+1. Reads each slide using python-pptx
+2. Extracts slide title and body text
+3. Converts each slide to Markdown with slide numbers
+4. Adds `---` separator between slides
+5. Saves as `.md` file
+
+**Example output:**
+```markdown
+## Slide 1: Introduction
+Welcome to our brand guidelines
+
+---
+
+## Slide 2: Brand Colors
+Primary: Blue #0033CC
+Secondary: White #FFFFFF
+```
+
+---
+
 ## 🔧 Configuration
 
 | Setting | Where | Default |
@@ -308,7 +366,16 @@ ffmpeg-python    — Codec support for moviepy
 easyocr          — Local image OCR
 requests         — HTTP web page fetching
 beautifulsoup4   — HTML parsing
+python-pptx      — PowerPoint text extraction
 ```
+
+---
+
+## 🛠️ Troubleshooting
+
+| Error | Likely Cause |
+|-------|-------------|
+| `No text in PPT` | File may have image-only slides with no text |
 
 ---
 
